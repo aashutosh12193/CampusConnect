@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CampusConnect: notices, events, lost & found, study materials and complaints for your college.">
+<title>CampusConnect | College Portal</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="authScreen" class="auth-wrap">
+  <form id="authForm" class="auth-card">
+    <div class="brand auth-brand">Campus<span>Connect.</span></div>
+    <h1 id="authHeading">Welcome back</h1><p class="sub">Sign in or create your student account.</p>
+    <label>Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+    <label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+    <label id="nameField" class="hidden">Your name<input id="authName" maxlength="40" autocomplete="name" placeholder="Your name"></label>
+    <button class="primary" id="authSubmit" type="submit">Sign in</button>
+    <button class="link-btn" id="authToggle" type="button">New here? Create an account</button>
+    <p id="authMessage" class="auth-message" role="status"></p>
+  </form>
+</section>
+<div id="appShell" class="layout hidden">
+<aside class="sidebar">
+  <div class="brand">Campus<span>Connect.</span></div>
+  <div class="profile"><div class="profile-row"><div class="avatar" id="avatar">S</div><div><b id="studentName">Student</b><br><small id="roleLabel">Signed in</small></div></div></div>
+  <nav id="navigation">
+    <button class="active" data-page="dashboard">⌂ &nbsp; Dashboard</button><button data-page="notices">▤ &nbsp; Notices</button><button data-page="lost">⌕ &nbsp; Lost & Found</button><button data-page="events">▦ &nbsp; Events</button><button data-page="materials">▣ &nbsp; Study Materials</button><button data-page="complaints">⚑ &nbsp; Complaints</button><button data-page="settings">⚙ &nbsp; Settings</button>
+  </nav><div class="hint">A single place for campus updates, student resources and college life.</div>
+</aside>
+<main>
+  <div class="top"><div><h1 id="pageTitle">Welcome to CampusConnect 👋</h1><div class="sub" id="pageSubtitle">Your college, connected in one place.</div></div><div class="top-right"><span class="pill" id="today"></span><button class="secondary" id="signOutBtn" type="button">Sign out</button></div></div>
+  <section class="page active" id="dashboard"><div class="stats">
+    <div class="card"><span class="stat-icon">📢</span><div class="stat-label">Notices</div><div class="stat-number" id="noticeCount">0</div></div><div class="card"><span class="stat-icon">🎉</span><div class="stat-label">Upcoming events</div><div class="stat-number" id="eventCount">0</div></div><div class="card"><span class="stat-icon">🔎</span><div class="stat-label">Lost & found posts</div><div class="stat-number" id="lostCount">0</div></div><div class="card"><span class="stat-icon">📚</span><div class="stat-label">Study resources</div><div class="stat-number" id="materialCount">0</div></div>
+  </div><div class="content-grid"><div class="card"><div class="section-head"><h2>Latest announcements</h2><button class="link-btn" data-go="notices">View all →</button></div><div id="recentNotices"></div></div><div class="card"><div class="section-head"><h2>Campus events</h2><button class="link-btn" data-go="events">View all →</button></div><div id="recentEvents"></div></div></div>
+  <div class="panel" style="margin-top:18px"><h2 style="font-size:17px;margin-top:0">Quick actions</h2><div class="toolbar"><button class="primary" data-go="lost">＋ Report lost/found item</button><button class="secondary" data-go="complaints">Submit a complaint</button><button class="secondary" data-go="materials">Browse study materials</button></div></div></section>
+  <section class="page" id="notices"><div class="panel"><div class="section-head"><h2>College notices</h2><span class="muted">Updates and announcements</span></div><p class="sub" data-student-only>Official notices can be published by administrators only.</p><form id="noticeForm" class="form-grid" style="margin-bottom:18px" data-admin-only><input id="noticeTitle" placeholder="Notice title" required><select id="noticeCategory"><option>General</option><option>Academic</option><option>Library</option><option>Exams</option><option>Placement</option></select><textarea class="full" id="noticeBody" placeholder="Notice details" required></textarea><div class="full"><button class="primary">Post notice</button></div></form><div class="toolbar"><input id="noticeSearch" placeholder="Search notices..."></div><div id="noticeList" class="item-list"></div></div></section>
+  <section class="page" id="lost"><div class="panel"><h2 style="margin-top:0">Lost & Found</h2><p class="sub">Post details of an item you lost or found on campus.</p><form id="lostForm" class="form-grid"><select id="lostType"><option>Lost item</option><option>Found item</option></select><input id="lostItem" placeholder="Item name" required><input id="lostPlace" placeholder="Where was it lost/found?" required><input id="lostContact" placeholder="Your contact details" required><textarea class="full" id="lostDescription" placeholder="Describe the item"></textarea><div class="full"><button class="primary">Publish post</button></div></form></div><div class="panel"><h2 style="margin-top:0">Community posts</h2><div class="toolbar"><input id="lostSearch" placeholder="Search posts..."><select id="lostFilter"><option value="all">All posts</option><option value="open">Open only</option><option>Lost item</option><option>Found item</option></select></div><div id="lostList" class="item-list"></div></div></section>
+  <section class="page" id="events"><div class="panel"><div class="section-head"><h2>College events</h2><span class="muted">Workshops, fests and activities</span></div><p class="sub" data-student-only>Official events can be added by administrators only.</p><form id="eventForm" class="form-grid" style="margin-bottom:18px" data-admin-only><input id="eventTitle" placeholder="Event title" required><input id="eventDate" type="date" required><input id="eventPlace" placeholder="Venue" required><input id="eventDesc" placeholder="Short description"><div class="full"><button class="primary">Add event</button></div></form><div id="eventList" class="item-list"></div></div></section>
+  <section class="page" id="materials"><div class="panel"><h2 style="margin-top:0">Study materials</h2><p class="sub">Share useful learning links with other students.</p><form id="materialForm" class="form-grid"><input id="materialTitle" placeholder="Material title" required><input id="materialSubject" placeholder="Subject / semester" required><input class="full" id="materialUrl" type="url" placeholder="https:// link to PDF or resource" required><div class="full"><button class="primary">Add resource</button></div></form></div><div class="panel"><h2 style="margin-top:0">Shared resources</h2><div class="toolbar"><input id="materialSearch" placeholder="Search by title or subject..."></div><div id="materialList" class="item-list"></div></div></section>
+  <section class="page" id="complaints"><div class="panel"><h2 style="margin-top:0">Campus complaint portal</h2><p class="sub">Report a campus issue so the responsible team can review it.</p><form id="complaintForm" class="form-grid"><input id="complaintTitle" placeholder="Complaint title" required><select id="complaintCategory"><option>Classroom</option><option>Wi-Fi / Internet</option><option>Library</option><option>Cleanliness</option><option>Infrastructure</option><option>Other</option></select><textarea class="full" id="complaintDetails" placeholder="Explain the issue..." required></textarea><input id="complaintContact" class="full" placeholder="Contact (optional)"><div class="full"><button class="primary">Submit complaint</button></div></form></div><div class="panel"><h2 style="margin-top:0">Submitted complaints</h2><div id="complaintList" class="item-list"></div></div></section>
+  <section class="page" id="settings"><div class="panel"><h2 style="margin-top:0">Profile & preferences</h2><div class="form-grid"><label>Your name<input id="setName" maxlength="40" placeholder="Enter your name"></label><label>Theme<select id="setTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div><p class="sub">Your account role and permissions are managed securely by Supabase. Contact the project owner if you need an account role changed.</p></div></section>
+</main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/app.js"></script>
+</body></html>
